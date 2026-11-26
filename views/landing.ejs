@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <circle cx="16" cy="16" r="7" fill="url(#lg)"/>
+        <ellipse cx="16" cy="16" rx="14" ry="4.5" fill="none" stroke="#ffd36e" stroke-width="1.6" transform="rotate(-24 16 16)"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset="1" stop-color="#9d8cff"/></linearGradient></defs>
+      </svg>
+      우주의 규모
+    </a>
+    <nav>
+      <a href="/explore">탐험</a>
+      <a href="/game">게임</a>
+      <a href="/admin">관리자</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="title">우주의 규모</h1>
+    <p class="lead">쿼크에서 관측 가능한 우주까지. 10의 45제곱 배에 이르는 크기의 차이를 마우스 휠 하나로 여행해 보세요.</p>
+
+    <section class="cards">
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="18" y="6" width="28" height="48" rx="14"/>
+          <line x1="32" y1="14" x2="32" y2="24"/>
+          <path d="M8 22l-4 6 4 6M56 22l4 6-4 6"/>
+        </svg>
+        <h2>휠로 크기 여행</h2>
+        <p>휠을 내리면 커지고, 올리면 작아져요. 아래 막대로도 움직일 수 있어요.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="27" cy="27" r="16"/>
+          <line x1="39" y1="39" x2="56" y2="56"/>
+        </svg>
+        <h2>검색해서 날아가기</h2>
+        <p>"기린"을 검색하면 그 크기까지 한 번에 날아가요. 자동 투어도 있어요.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="28" cy="30" r="14"/>
+          <ellipse cx="28" cy="30" rx="25" ry="7" transform="rotate(-20 28 30)"/>
+          <path d="M44 38l12 6-6 2-2 6z"/>
+        </svg>
+        <h2>올리면 설명이</h2>
+        <p>그림에 마우스를 올리면 실제 크기와 설명이 나와요.</p>
+      </article>
+    </section>
+
+    <a class="game-banner" href="/game">
+      <div class="game-planets" id="game-planets" aria-hidden="true"></div>
+      <div class="game-text">
+        <h2>우주 합치기 게임</h2>
+        <p>같은 천체 두 개를 부딪치면 다음 천체로 커져요. 수성에서 시작해 베텔게우스까지 키워 보세요.</p>
+      </div>
+      <span class="game-go">게임하기</span>
+    </a>
+
+    <div class="actions">
+      <a id="go" class="btn primary" href="/explore">탐험 시작하기</a>
+      <a class="btn ghost" href="/admin">관리자 페이지</a>
+    </div>
+  </main>
+
+  <footer>웹개발실습 기말 프로젝트 · Node.js, Express, EJS, MariaDB</footer>
+
+  <script src="/js/art.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

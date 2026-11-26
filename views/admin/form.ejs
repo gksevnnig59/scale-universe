@@ -1,0 +1,24 @@
+<%- include('../partials/head', { title }) %>
+  <header class="bar"><h1><%= title %></h1><nav><a href="/admin">← 목록</a></nav></header>
+  <main class="narrow">
+    <% errors.forEach(e => { %><p class="error"><%= e %></p><% }) %>
+    <form method="post" action="<%= action %>" enctype="multipart/form-data" class="stack">
+      <label>이름 <input name="name_ko" value="<%= item.name_ko || '' %>" required></label>
+      <label>크기(미터) <input name="size_m" value="<%= item.size_m || '' %>" placeholder="예: 0.5 또는 1e-9" required></label>
+      <label>분류
+        <select name="category_id">
+          <% cats.forEach(c => { %><option value="<%= c.id %>" <%= Number(item.category_id) === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %>
+        </select>
+      </label>
+      <label>이모지 (이미지가 없을 때 대신 보여요) <input name="emoji" value="<%= item.emoji || '' %>" maxlength="8"></label>
+      <label>설명 <textarea name="description" rows="4" required><%= item.description || '' %></textarea></label>
+      <label>이미지 (png, jpg, webp, gif / 3MB 이하)
+        <input type="file" name="image" accept="image/*">
+      </label>
+      <% if (item.image_path) { %><p class="hint">현재 이미지: <img src="<%= item.image_path %>" alt="" height="48" onerror="this.remove()"> <%= item.image_path %></p><% } %>
+      <label>사진 출처 <input name="image_credit" value="<%= item.image_credit || '' %>" placeholder="예: Wikimedia Commons, 작성자 이름"></label>
+      <button class="btn primary">저장</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title }) %>
+  <header class="bar">
+    <h1>게임 기록</h1>
+    <nav>
+      <a href="/admin">← 항목 관리</a>
+      <a href="/game">게임 화면</a>
+      <form method="post" action="/admin/logout"><button class="link">로그아웃</button></form>
+    </nav>
+  </header>
+  <main>
+    <% if (msg) { %><p class="msg"><%= msg %></p><% } %>
+    <p class="count">점수 높은 순, 최대 200개까지 보여요. 부적절한 닉네임은 삭제할 수 있어요.</p>
+    <table>
+      <thead><tr><th>순위</th><th>닉네임</th><th>점수</th><th>최고 행성</th><th>날짜</th><th></th></tr></thead>
+      <tbody>
+        <% if (!rows.length) { %><tr><td colspan="6">아직 기록이 없어요.</td></tr><% } %>
+        <% rows.forEach((r, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><%= r.nickname %></td>
+          <td><%= r.score.toLocaleString() %></td>
+          <td><%= stageNames[r.max_stage] || '-' %></td>
+          <td><%= new Date(r.created_at).toLocaleString('ko-KR') %></td>
+          <td class="ops">
+            <form method="post" action="/admin/scores/<%= r.id %>/delete" onsubmit="return confirm('이 기록을 삭제할까요?')">
+              <button class="link danger">삭제</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

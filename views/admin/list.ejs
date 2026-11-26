@@ -1,0 +1,35 @@
+<%- include('../partials/head', { title }) %>
+  <header class="bar">
+    <h1>관리자 페이지</h1>
+    <nav>
+      <a href="/explore">탐험 화면</a>
+      <a href="/admin/scores">게임 기록</a>
+      <span><%= admin.username %></span>
+      <form method="post" action="/admin/logout"><button class="link">로그아웃</button></form>
+    </nav>
+  </header>
+  <main>
+    <% if (msg) { %><p class="msg"><%= msg %></p><% } %>
+    <p><a class="btn primary" href="/admin/new">+ 새 항목</a> <span class="count">총 <%= rows.length %>개</span></p>
+    <table>
+      <thead><tr><th>이름</th><th>분류</th><th>크기(m)</th><th>이미지</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(r => { %>
+        <tr>
+          <td><%= r.emoji %> <%= r.name_ko %></td>
+          <td><%= r.category %></td>
+          <td><%= r.size_m.toExponential(2) %></td>
+          <td><% if (r.image_path) { %><img src="<%= r.image_path %>" alt="" height="32" onerror="this.remove()"><% } %></td>
+          <td class="ops">
+            <a href="/admin/<%= r.id %>/edit">수정</a>
+            <form method="post" action="/admin/<%= r.id %>/delete" onsubmit="return confirm('정말 삭제할까요?')">
+              <button class="link danger">삭제</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
